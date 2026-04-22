@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureChat — CNS Lab Demo</title>
+  <meta name="description" content="A visual demonstration of cryptography concepts: SHA-256 hashing, AES encryption, Diffie-Hellman key exchange, and HMAC integrity verification." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Scanline overlay for hacker aesthetics -->
+  <div id="scanline"></div>
+
+  <!-- ===================== LOGIN SCREEN ===================== -->
+  <section id="login-screen">
+    <div class="login-container">
+
+      <div class="login-header">
+        <div class="lock-icon">🔒</div>
+        <h1>SecureChat</h1>
+        <p>Cryptography &amp; Network Security — Lab Demo</p>
+      </div>
+
+      <div class="login-card">
+        <form id="login-form" autocomplete="off">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password" required />
+          </div>
+          <button type="submit" class="login-btn">Authenticate</button>
+        </form>
+
+        <div class="credentials-hint">
+          Demo credentials: <span>admin</span> / <span>cyber123</span>
+        </div>
+
+        <!-- Auth details panel (shown after login attempt) -->
+        <div id="auth-details" class="auth-details hidden">
+          <h3>🔍 Authentication Details</h3>
+          <div class="detail-row">
+            <span class="label">Entered Password</span>
+            <span class="value" id="auth-password"></span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Salt</span>
+            <span class="value" id="auth-salt"></span>
+          </div>
+          <div class="detail-row">
+            <span class="label">SHA-256 Hash (salt + password)</span>
+            <span class="value" id="auth-hash"></span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Stored Hash (expected)</span>
+            <span class="value" id="auth-stored-hash"></span>
+          </div>
+          <div id="auth-result" class="auth-result"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== CHAT SCREEN ===================== -->
+  <section id="chat-screen">
+
+    <!-- Top Bar -->
+    <div class="chat-topbar">
+      <div class="topbar-left">
+        <span class="dot"></span>
+        <div>
+          <h2>SecureChat</h2>
+          <span>Logged in as <strong id="chat-username"></strong></span>
+        </div>
+      </div>
+      <button class="logout-btn" id="logout-btn">⏻ Logout</button>
+    </div>
+
+    <!-- Main: sidebar + chat -->
+    <div class="chat-main">
+
+      <!-- DH Key Exchange Panel (sidebar) -->
+      <aside class="key-panel">
+        <h3>🔑 Diffie-Hellman Key Exchange</h3>
+
+        <div class="key-section">
+          <h4>Public Parameters</h4>
+          <div class="key-item">
+            <div class="key-label">Prime (p)</div>
+            <div class="key-value" id="key-prime">—</div>
+          </div>
+          <div class="key-item">
+            <div class="key-label">Generator (g)</div>
+            <div class="key-value" id="key-generator">—</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h4>Client Keys</h4>
+          <div class="key-item">
+            <div class="key-label">Private Key (a)</div>
+            <div class="key-value" id="key-client-priv">—</div>
+          </div>
+          <div class="key-item">
+            <div class="key-label">Public Key (A = g^a mod p)</div>
+            <div class="key-value" id="key-client-pub">—</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h4>Server Keys</h4>
+          <div class="key-item">
+            <div class="key-label">Private Key (b)</div>
+            <div class="key-value" id="key-server-priv">—</div>
+          </div>
+          <div class="key-item">
+            <div class="key-label">Public Key (B = g^b mod p)</div>
+            <div class="key-value" id="key-server-pub">—</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h4>Shared Secret</h4>
+          <div class="key-item">
+            <div class="key-label">Shared Key (B^a mod p = A^b mod p)</div>
+            <div class="key-value" id="key-shared">—</div>
+          </div>
+        </div>
+
+        <div class="key-section">
+          <h4>Derived AES Key</h4>
+          <div class="key-item">
+            <div class="key-label">SHA-256(Shared Secret) → AES-256 Key</div>
+            <div class="key-value" id="key-aes">—</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Chat area -->
+      <div class="chat-area">
+        <div class="messages-container" id="messages"></div>
+
+        <div class="chat-input-area">
+          <input type="text" id="message-input" placeholder="Type a message…" autocomplete="off" />
+          <button class="send-btn" id="send-btn">Send</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
