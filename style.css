@@ -269,6 +269,34 @@ body::before {
   border: 1px solid rgba(239,68,68,.25);
 }
 
+/* Proceed Button (shown after successful auth) */
+.proceed-btn {
+  width: 100%;
+  padding: .8rem;
+  margin-top: 1rem;
+  background: linear-gradient(135deg, var(--neon-dim), var(--neon));
+  color: #000;
+  font-weight: 700;
+  font-family: var(--mono);
+  font-size: .9rem;
+  letter-spacing: 1px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+  text-transform: uppercase;
+  animation: fadeSlideUp .4s ease;
+}
+
+.proceed-btn:hover {
+  box-shadow: 0 0 20px rgba(0,255,136,.35);
+  transform: translateY(-1px);
+}
+
+.proceed-btn:active {
+  transform: translateY(0);
+}
+
 /* ============================================================
    CHAT SCREEN
    ============================================================ */

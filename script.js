@@ -282,6 +282,7 @@ const messagesContainer = document.getElementById('messages');
 const messageInput   = document.getElementById('message-input');
 const sendBtn        = document.getElementById('send-btn');
 const logoutBtn      = document.getElementById('logout-btn');
+const proceedBtn     = document.getElementById('proceed-btn');
 
 // Key panel elements
 const keyPrime       = document.getElementById('key-prime');
@@ -328,13 +329,16 @@ loginForm.addEventListener('submit', async (e) => {
 
     currentUser = username;
 
-    // Transition to chat after brief delay
-    setTimeout(() => initChat(), 1500);
+    // Show the Proceed button so user can review auth details first
+    proceedBtn.classList.remove('hidden');
   } else {
     authResult.className = 'auth-result failure';
     authResult.innerHTML = '❌ Authentication Failed — hash mismatch or wrong username.';
   }
 });
+
+// Proceed button — user clicks after reviewing auth details
+proceedBtn.addEventListener('click', () => initChat());
 
 // ──────────────────────────────────────────────
 // 11. CHAT INITIALIZATION
@@ -522,6 +526,7 @@ logoutBtn.addEventListener('click', () => {
   usernameInput.value = '';
   passwordInput.value = '';
   authDetails.classList.add('hidden');
+  proceedBtn.classList.add('hidden');
 
   // Switch screens
   chatScreen.style.display  = 'none';
